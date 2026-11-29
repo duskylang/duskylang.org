@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dusky Programming Language</title>
+  <meta name="description" content="A general-purpose, statically typed language with its own runtime: a bytecode VM, garbage collection and lightweight tasks built in.">
+  <link rel="icon" href="fav.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="https://github.com/duskylang/dusky/blob/release/doc/language-ref.md">Docs</a>
+      <a href="https://github.com/duskylang/dusky/blob/release/doc/std-ref.md">Std Library</a>
+      <a href="https://github.com/duskylang/dusky/blob/release/doc/roadmap.md">Roadmap</a>
+      <a href="https://github.com/duskylang/dusky">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="logo.png" alt="Dusky" width="700" height="286">
+      <p>A general-purpose, statically typed language with its own runtime: a bytecode VM, garbage collection and lightweight tasks built in.</p>
+      <span class="badge">🚧 Very early work in progress · latest: <a href="https://github.com/duskylang/dusky/blob/release/doc/changelogs.md">v0.16 Shigeo</a></span>
+      <div class="buttons">
+        <a class="btn primary" href="#install">Get started</a>
+        <a class="btn" href="https://github.com/duskylang/dusky/blob/release/examples/language-syntax.dsk">Learn Dusky in Y minutes</a>
+      </div>
+    </section>
+
+    <h2>A taste</h2>
+<pre><code><span class="k">import</span> <span class="s">"std/http"</span>
+<span class="k">import</span> <span class="s">"std/io"</span>
+
+<span class="k">func</span> <span class="f">main</span>() -> !void
+    <span class="k">let</span> server = <span class="k">try</span> http::<span class="f">listen</span>(<span class="s">"0.0.0.0"</span>, 8080)
+    io::<span class="f">println</span>(<span class="s">"listening on ${server.port()}"</span>)
+
+    <span class="c"># every connection runs in its own lightweight task</span>
+    server.<span class="f">serve</span>(<span class="k">func</span>(req: http::Request) -> !http::Response
+        <span class="k">when</span> req.path
+            <span class="s">"/"</span> <span class="k">then return</span> http::<span class="f">text</span>(<span class="s">"hello ${req.query_param("name") orelse "world"}"</span>) <span class="k">end</span>
+            <span class="k">else then return</span> http::<span class="f">status</span>(404) <span class="k">end</span>
+        <span class="k">end</span>
+    <span class="k">end</span>)
+<span class="k">end</span></code></pre>
+
+    <h2>What's inside</h2>
+    <ul class="features">
+      <li><strong>Static types, light syntax</strong><span>Type inference, immutable by default, string interpolation, errors as values with <code>try</code>.</span></li>
+      <li><strong>Own runtime</strong><span>Compiles to bytecode for its own VM with a garbage collector. Written in Zig.</span></li>
+      <li><strong>Lightweight tasks</strong><span>Concurrency built in: I/O only makes the calling task wait, never the whole program.</span></li>
+      <li><strong>Batteries included</strong><span>HTTP client, TCP/TLS, URLs, files, buffers, compression and time in the standard library.</span></li>
+      <li><strong>HTTP servers built in</strong><span>One task per connection, with gzip compression, timeouts and connection limits out of the box.</span></li>
+      <li><strong>Resources cleaned up</strong><span>The garbage collector closes files, connections and streams you drop, and <code>defer</code> handles the rest.</span></li>
+    </ul>
+
+    <h2 id="install">Install</h2>
+    <p>Dusky is built from source. You need <a href="https://ziglang.org/download/">Zig 0.16.0</a>.</p>
+<pre><code>git clone -b release https://github.com/duskylang/dusky.git
+<span class="k">cd</span> dusky
+zig build -Doptimize=ReleaseFast
+./zig-out/bin/dusk hello.dsk</code></pre>
+    <p>This builds the latest release. See the <a href="https://github.com/duskylang/dusky/blob/release/doc/build.md">build guide</a> for details.</p>
+  </main>
+
+  <footer>
+    <div>
+      <a href="https://github.com/duskylang/dusky/blob/release/doc/changelogs.md">Changelog</a>
+      <a href="https://github.com/duskylang/dusky/blob/release/benchmarks/benchmark.md">Benchmarks</a>
+      <a href="https://github.com/duskylang/dusky/blob/release/doc/ai-disclaimer.md">AI Usage</a>
+      <a href="https://github.com/duskylang/dusky/blob/release/LICENSE.md">License</a>
+    </div>
+    <div>Made by Guilherme (~_^)</div>
+  </footer>
+</body>
+</html>
