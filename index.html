@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dusky Programming Language</title>
-  <meta name="description" content="A general-purpose, statically typed language with its own runtime: a bytecode VM, garbage collection and lightweight tasks built in.">
+  <meta name="description" content="A general-purpose, statically typed language with explicit mutability and its own runtime: a bytecode VM, garbage collection and lightweight tasks built in.">
   <link rel="icon" href="fav.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <aside class="warning-banner" aria-label="Language stability notice">
+    <span>🚧 Latest: <a href="https://github.com/duskylang/dusky/blob/release/doc/changelogs.md">v0.17 Fujiwara</a></span>
+    <span>· Far from stable. Expect breaking changes.</span>
+  </aside>
   <header>
     <nav>
       <a href="https://github.com/duskylang/dusky/blob/release/doc/language-ref.md">Docs</a>
@@ -19,17 +23,17 @@
   </header>
 
   <main>
+    <div class="intro">
     <section class="hero">
       <img src="logo.png" alt="Dusky" width="700" height="286">
-      <p>A general-purpose, statically typed language with its own runtime: a bytecode VM, garbage collection and lightweight tasks built in.</p>
-      <span class="badge">🚧 Very early work in progress · latest: <a href="https://github.com/duskylang/dusky/blob/release/doc/changelogs.md">v0.17 Fujiwara</a></span>
+      <p>A general-purpose, statically typed language with explicit mutability and its own runtime: a bytecode VM, garbage collection and lightweight tasks built in.</p>
       <div class="buttons">
         <a class="btn primary" href="#install">Get started</a>
         <a class="btn" href="https://github.com/duskylang/dusky/blob/release/examples/language-syntax.dsk">Learn Dusky in Y minutes</a>
       </div>
     </section>
 
-    <h2>A taste</h2>
+    <section class="example" aria-label="Code example">
 <pre><code><span class="k">import</span> <span class="s">"std/http"</span>
 <span class="k">import</span> <span class="s">"std/io"</span>
 
@@ -45,10 +49,12 @@
         <span class="k">end</span>
     <span class="k">end</span>)
 <span class="k">end</span></code></pre>
+    </section>
+    </div>
 
     <h2>What's inside</h2>
     <ul class="features">
-      <li><strong>Static types, light syntax</strong><span>Type inference, immutable by default, string interpolation, errors as values with <code>try</code>.</span></li>
+      <li><strong>Static types, light syntax</strong><span>Type inference, explicit mutability, string interpolation, errors as values with <code>try</code>.</span></li>
       <li><strong>Own runtime</strong><span>Compiles to bytecode for its own VM with a garbage collector. Written in Zig.</span></li>
       <li><strong>Lightweight tasks</strong><span>Concurrency built in: I/O only makes the calling task wait, never the whole program.</span></li>
       <li><strong>Batteries included</strong><span>HTTP client, TCP/TLS, URLs, files, buffers, compression and time in the standard library.</span></li>

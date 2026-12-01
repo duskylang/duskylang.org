@@ -43,17 +43,22 @@ nav a:hover { color: var(--text); }
 
 .hero { text-align: center; padding: 40px 0 24px; }
 .hero img { width: 280px; max-width: 80%; height: auto; }
-.hero p { font-size: 20px; color: var(--muted); max-width: 600px; margin: 16px auto; }
+.hero p { font-size: 20px; color: var(--muted); max-width: 600px; margin: 20px auto 16px; }
+.example { min-width: 0; }
 
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-2);
+.warning-banner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ff8c0040;
+  background: #ff8c0014;
   font-size: 14px;
-  color: var(--muted);
+  text-align: center;
+  color: var(--text);
 }
+.warning-banner a { text-decoration: underline; text-underline-offset: 3px; }
 
 .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
 .btn {
@@ -113,3 +118,23 @@ footer {
   gap: 12px;
 }
 footer a { color: var(--muted); margin-right: 14px; }
+
+@media (min-width: 1100px) {
+  main, header, footer { max-width: 1320px; }
+  .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .features li { min-height: 160px; padding: 20px; }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .hero { text-align: left; padding: 0; }
+  .hero img { display: block; margin-inline: auto; }
+  .hero p { margin-left: 0; margin-right: 0; }
+  .buttons { justify-content: flex-start; }
+  .example pre { margin-bottom: 0; }
+}
